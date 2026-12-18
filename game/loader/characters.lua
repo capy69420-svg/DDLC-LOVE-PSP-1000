@@ -113,13 +113,13 @@ end
 
 function unloadAll(x)
 	if x == 'poemgame' then
-		if type(s_sticker_1) == "number" then Graphics.freeImage(s_sticker_1) end
-		if type(s_sticker_2) == "number" then Graphics.freeImage(s_sticker_2) end
-		if type(y_sticker_1) == "number" then Graphics.freeImage(y_sticker_1) end
-		if type(y_sticker_2) == "number" then Graphics.freeImage(y_sticker_2) end
-		if type(n_sticker_1) == "number" then Graphics.freeImage(n_sticker_1) end
-		if type(n_sticker_2) == "number" then Graphics.freeImage(n_sticker_2) end
-		if type(eyes) == "number" then Graphics.freeImage(eyes) end
+		if psp.isimg(s_sticker_1) then Graphics.freeImage(s_sticker_1) end
+		if psp.isimg(s_sticker_2) then Graphics.freeImage(s_sticker_2) end
+		if psp.isimg(y_sticker_1) then Graphics.freeImage(y_sticker_1) end
+		if psp.isimg(y_sticker_2) then Graphics.freeImage(y_sticker_2) end
+		if psp.isimg(n_sticker_1) then Graphics.freeImage(n_sticker_1) end
+		if psp.isimg(n_sticker_2) then Graphics.freeImage(n_sticker_2) end
+		if psp.isimg(eyes) then Graphics.freeImage(eyes) end
 		s_sticker_1 = nil
 		s_sticker_2 = nil
 		y_sticker_1 = nil

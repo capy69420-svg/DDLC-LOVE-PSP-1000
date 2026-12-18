@@ -19,7 +19,7 @@ end
 function unloadanimframe()
 	if next(animframe) then
 		for i = 1, #animframe do
-			if type(animframe[i]) == "number" then
+			if psp.isimg(animframe[i]) then
 				Graphics.freeImage(animframe[i])
 				animframe[i] = nil
 			end
@@ -46,6 +46,7 @@ function event_init(etype,arg1,arg2)
 			s_kill_bgzoom = lgnewImage('assets/images/bg/s_kill/s_kill_bgzoom.jpg')
 			splash_glitch = lgnewImage('assets/images/bg/splash-glitch.jpg')
 			exception = lgnewImage('assets/images/bg/s_kill/ex2.jpg')
+			psp.ensureMenuArt() --title art is released when a game starts
 			loadNoise()
 		elseif etype == 'endscreen' then
 			if arg1 == 'flipped' then
@@ -144,6 +145,13 @@ function event_end(arg1)
 	bgimg_disabled = false
 	
 	if arg1 == 's_kill' then
+		psp.free(s_kill)
+		psp.free(s_kill2)
+		psp.free(s_kill_bg)
+		psp.free(s_kill_bg2)
+		psp.free(s_kill_bgzoom)
+		psp.free(splash_glitch)
+		psp.free(exception)
 		s_kill = nil
 		s_kill2 = nil
 		s_kill_bg = nil

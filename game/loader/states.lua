@@ -1,4 +1,5 @@
 function changeState(cstate,x)
+	psp.log('changeState '..cstate)
 	print("loading state: "..cstate)
 	menu_alpha = 0
 	menu_previous = nil
@@ -12,6 +13,7 @@ function changeState(cstate,x)
 	
 	if cstate == 'game' then
 		hideAll()
+		psp.releaseMenuArt()
 	end
 	
 	if cstate == 'splash' then
@@ -19,6 +21,10 @@ function changeState(cstate,x)
 		alpha = 0
 		audioUpdate('1')
 	elseif cstate == 'title' then
+		if psp.enabled and splash then --splash screen image is not needed any more
+			psp.free(splash)
+			splash = nil
+		end
 		alpha = 0		
 		--sayori
 		if (persistent.ptr == 1 or persistent.ptr == 2) and not menu_art_s_break then
@@ -177,7 +183,7 @@ function changeState(cstate,x)
 		poem_enabled = false
 		menu_enabled = false
 		xaload = -1
-		require('scripts/'..settings.lang..'/script-ch'..chapter)
+		psp.requireChapter('scripts/'..settings.lang..'/script-ch'..chapter, chapter)
 		if persistent.ptr == 0 then
 			if poemwinner[chapter] == 'Sayori' then
 				require('scripts/'..settings.lang..'/script-exclusives-sayori')
@@ -195,6 +201,7 @@ function changeState(cstate,x)
 		end
 	end
 	
+	psp.log('changeState '..cstate..' done')
 	state = cstate
 	print("loaded state: "..cstate)
 end

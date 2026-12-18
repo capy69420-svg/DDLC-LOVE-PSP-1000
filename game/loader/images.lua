@@ -7,31 +7,31 @@ function bgUpdate(bgx, forceload) --background changes
 			bgx = 'club'
 		end
 	end
-	
+
 	if xaload == 0 or forceload then
-		if autoskip == 0 and not forceload then
+		if autoskip == 0 and not forceload and not psp.lowmem then
 			bgch2 = bgch
 		else
-			if type(bgch) == "number" then Graphics.freeImage(bgch) end
+			if psp.isimg(bgch) then Graphics.freeImage(bgch) end
 			bgch = nil
 		end
-		
+
 		bgch = lgnewImage('assets/images/bg/'..bgx..'.jpg')
-	end	
+	end
 	bg1 = bgx
 end
 
 function cgUpdate(cgx, forceload) --cg changes
 	if cg1 ~= cgx or forceload then
-		if autoskip == 0 and not forceload then
+		if autoskip == 0 and not forceload and not psp.lowmem then
 			cgch2 = cgch
 		else
-			if type(cgch) == "number" then Graphics.freeImage(cgch) end
+			if psp.isimg(cgch) then Graphics.freeImage(cgch) end
 			cgch = nil
 		end
 		cgch = nil
 		cgch = lgnewImage('assets/images/cg/'..cgx..'.png')
-	end	
+	end
 	cg1 = cgx
 end
 
@@ -48,7 +48,7 @@ function loaderGame()
 			bgch2 = nil
 		end
 	end
-	
+
 	if cgch2 then
 		cgalpha = math.max(cgalpha - 15, 0)
 		if cgalpha == 0 then

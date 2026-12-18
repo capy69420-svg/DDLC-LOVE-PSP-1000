@@ -58,7 +58,7 @@ function poem_disable(x)
 		m1 = nil
 	end
 	]]
-	if type(poembg) == "number" then Graphics.freeImage(poembg) end
+	if psp.isimg(poembg) then Graphics.freeImage(poembg) end
 	poembg = nil
 	if not x or x == 1 then
 		audioUpdate('5')
