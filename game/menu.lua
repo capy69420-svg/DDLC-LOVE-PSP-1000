@@ -31,7 +31,7 @@ end
 
 function savepicFree()
 	for i = 1, #save_bpic do
-		if type(save_bpic[i]) == "number" then
+		if psp.isimg(save_bpic[i]) then
 			Graphics.freeImage(save_bpic[i])
 			save_bpic[i] = nil
 		end
@@ -374,7 +374,7 @@ function menu_draw()
 	
 	if persistent.act2[2] < 1 and menu_mchance == 50 and persistent.ptr == 2 then
 		lg.setColor(255,255,255,255)
-		lg.draw(menu_bg_m)
+		lg.draw(menu_bg_m or gui.bg_m)
 	end
 end
 

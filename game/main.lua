@@ -16,23 +16,35 @@ math.random()
 math.random()
 math.random()
 
+require('loader/psp')
+psp.log('main.lua: started')
+
 local require_old = require
 function require(req)
 	--love.filesystem.append("logfile",'require: '..req)
-	print('require: '..req)
+	if not psp.enabled then print('require: '..req) end
 	return require_old(req)
 end
 
 require('loader/characters')
+psp.log('required loader/characters')
 require('loader/audio')
+psp.log('required loader/audio')
 require('loader/images')
+psp.log('required loader/images')
 require('loader/states')
+psp.log('required loader/states')
 require('menu')
+psp.log('required menu')
 require('saveload')
+psp.log('required saveload')
 require('draw')
+psp.log('required draw')
 require('scripts/script')
+psp.log('required scripts/script')
 
 function love.load()
+	psp.log('love.load')
 	lg.setBackgroundColor(0,0,0)
 	getTime = 0
 	startTime = getTime
@@ -62,9 +74,11 @@ function love.load()
 	end
 	
 	changeState('load')
+	psp.log('love.load done')
 end
 
 function love.draw()
+	psp.stateTick('draw', state)
 	--for pc stuff
 	if dwidth and dheight then
 		lg.scale(dwidth/1280,dheight/720)
@@ -92,6 +106,7 @@ function love.draw()
 end
 
 function love.update()
+	psp.stateTick('update', state)
 	dt = love.timer.getDelta()
 	sectimer = sectimer + dt
 	if sectimer >= 1 then sectimer = 0 end

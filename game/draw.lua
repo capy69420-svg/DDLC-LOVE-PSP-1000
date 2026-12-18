@@ -7,16 +7,27 @@ lg = love.graphics
 function lgnewImage(new)
 	--print('lgnewImage: '..new)
 	if love.filesystem.getInfo(new) then
+		psp.log('loading '..new)
 		local img = lg.newImage(new)
         --love.filesystem.append("logfile",'lgnewImage: '..img..' '..new)
+		psp.imageLoaded(img, new)
         return img
 	end
 end
 
 local lgdraw = lg.draw
-function lg.draw(drawable, ...)
-	if drawable then
-		lgdraw(drawable, ...)
+if psp.enabled then
+	function lg.draw(drawable, x, y, r, sx, sy)
+		if drawable then
+			psp.logDraw(drawable, x, y, r, sx, sy)
+			lgdraw(drawable, x, y, psp.rotation(drawable, r), sx, sy)
+		end
+	end
+else
+	function lg.draw(drawable, ...)
+		if drawable then
+			lgdraw(drawable, ...)
+		end
 	end
 end
 
@@ -49,8 +60,9 @@ if g_system ~= "Vita" then
 	function Font.unload()
 		return
 	end
-	function Graphics.freeImage()
-		return
+	function Graphics.freeImage(img)
+		-- PSP: really release the image (no-op on every other non-Vita system)
+		psp.free(img)
 	end
 else
 	freeimage_old = Graphics.freeImage
