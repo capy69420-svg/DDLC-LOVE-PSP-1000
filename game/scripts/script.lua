@@ -120,6 +120,13 @@ function cw(p1, stext, tag)
 	end
 end
 
+-- call a global function by name without compiling a new chunk each frame
+local function callglobal(name)
+	local f = _G[name]
+	if f then return f() end
+	return loadstring(name..'()')()
+end
+
 function scriptCheck()
 	c_disp = {'','','',''}
 	
@@ -150,15 +157,15 @@ function scriptCheck()
 	end
 	
 	if persistent.ptr == 0 and chapter ~= 4 and ((cl>=423 and cl<652) or (cl>=1359 and cl<1638)) then
-		loadstring(poemwinner[pchapter]..'_exclusive_'..(loadstring('return appeal.'..aa)())..'()')()
+		callglobal(poemwinner[pchapter]..'_exclusive_'..appeal[aa])
 	elseif persistent.ptr == 2 and cl>=358 and cl<665 then
-		loadstring(poemwinner[pchapter]..'_exclusive2_'..(loadstring('return appeal.'..aa)())..'()')()
+		callglobal(poemwinner[pchapter]..'_exclusive2_'..appeal[aa])
 	elseif persistent.ptr == 2 and cl>=1235 and cl<=1445 then
 		Yuri_exclusive2_2_ch22()
 	elseif persistent.ptr == 0 and cl == 652 and chapter >= 2 and chapter ~= 4 then
 		poeminitialize()
 	else
-		loadstring('ch'..chapter..'script()')()
+		callglobal('ch'..chapter..'script')
 	end
 end	
 
