@@ -32,7 +32,7 @@ function drawGame()
 	
 	lg.setFont(allerfont)
 	lg.setColor(255,255,255,alpha)
-	if dvertype == 'Test' then lg.print(cl,5,690) end
+	if dvertype == 'Test' then lg.print(psp.hud(),5,690) end
 	if autotimer > 0 then
 		lg.draw(gui.skip,0,27)
 		lg.setColor(0,0,0)
@@ -62,7 +62,7 @@ function updateGame()
 	--timercheck
 	if xaload == 0 then
 		startTime = getTime
-		print('cl: '..cl)
+		if not psp.enabled then print('cl: '..cl) end
 	end
 	xaload = xaload + 1
 	if unitimer < uniduration then
